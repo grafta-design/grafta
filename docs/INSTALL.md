@@ -52,6 +52,6 @@ Ask in words, in your AI app:
 
 A Figma file on your computer comes from *File → Save local copy…* in Figma. In Claude Desktop, say where the file is, like `~/Downloads/design.fig`: a file uploaded to the chat lives in Claude's cloud, so Claude copies it to a folder on your Mac that you allow, and grafta opens it there.
 
-No AI app at hand? [Open a Figma file in your browser](https://n0ss4.github.io/grafta/open/): its pages and screens, PNGs and design tokens, with grafta running in the page and nothing uploaded.
+No AI app at hand? [Open a Figma file in your browser](https://grafta.design/open/): its pages and screens, PNGs and design tokens, with grafta running in the page and nothing uploaded.
 
 [What to ask](guides/what-to-ask.md) has prompts for code, dark mode, audits, tokens, accessibility, screens from data and decks.

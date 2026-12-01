@@ -142,7 +142,7 @@ for i, ask in enumerate(("What's in this file?", "Make it light, and check the c
     text(None, key, ask, 15, "Medium", PAPER)
 text(None, "file-window", "Your file stays yours: changes are saved as a new one", 11, "Medium", BUD, x=24, y=436)
 
-text(None, "card", "n0ss4.github.io/grafta", 18, "Medium", MUTED, x=80, y=548)
+text(None, "card", "grafta.design", 18, "Medium", MUTED, x=80, y=548)
 
 call(None, "render_node", f"{OUT}/card.png", handle=h(), id=ref("card"), scale=1)
 call(None, "save_as", handle=h(), path=f"{OUT}/card-saved.fig")

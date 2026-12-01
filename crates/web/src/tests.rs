@@ -5,7 +5,7 @@ use serde_json::Value;
 use super::*;
 
 /// The website's sample, grafta's own file: the one a visitor opens first.
-const SAMPLE: &[u8] = include_bytes!("../../../web/public/sample/order.fig");
+const SAMPLE: &[u8] = include_bytes!("../../../docs/sample/order.fig");
 /// Its card, the one frame at the top of its page.
 const ORDER: &str = "1735549286:1";
 

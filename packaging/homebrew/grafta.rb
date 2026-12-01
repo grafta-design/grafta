@@ -2,7 +2,7 @@
 # n0ss4/homebrew-tap is the one `brew install n0ss4/tap/grafta` reads.
 class Grafta < Formula
   desc "Figma's file format for your agent: read and write .fig files, offline"
-  homepage "https://n0ss4.github.io/grafta"
+  homepage "https://grafta.design"
   version "@VERSION@"
   license "MIT"
 

@@ -12,7 +12,7 @@ import sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 COUNTS = ["README.md", "plugin/plugin.json", "plugin/.claude-plugin/plugin.json", "npm/grafta/package.json", "npm/grafta/README.md"]
-PAGES = ["README.md", "web/src/content", "web/src/components", "web/src/routes"]
+PAGES = ["README.md"]
 MEASURED_ON = re.compile(r"release build of|measured on", re.IGNORECASE)
 VERSION = re.compile(r"(?<![\w.])v?\d+\.\d+\.\d+(?![\w.])")
 SKIP = re.compile(r"\.test\.|generated|icons\.")
@@ -28,7 +28,7 @@ def pages():
 
 
 def main():
-    tools = json.loads((ROOT / "web/src/generated/tools.json").read_text())["count"]
+    tools = json.loads((ROOT / "docs/tools.json").read_text())["count"]
     wrong = []
     for name in COUNTS:
         path = ROOT / name
