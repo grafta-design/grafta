@@ -978,7 +978,7 @@
    "tools": [
     {
      "name": "import_layout",
-     "description": "Write a web page's layout as design layers: a layout snapshot (JSON from grafta's snapshot.js, https://n0ss4.github.io/grafta/snapshot.js, run in a browser on the page: graftaSnapshot('<css selector>')) becomes frames, text, images and auto-layout in a page or frame. Flexbox becomes auto-layout with fill, hug or fixed sizing as the browser measured it (layout: \"auto\", the default), or every box is placed where the browser put it (\"absolute\"). Backgrounds, uniform borders, radii, box shadows, opacity, fonts and local or data: images are written; what is not (a gradient, a transform, an inline SVG, a remote image) is listed under not_imported, with its element. One call.",
+     "description": "Write a web page's layout as design layers: a layout snapshot (JSON from grafta's snapshot.js, https://grafta.design/snapshot.js, run in a browser on the page: graftaSnapshot('<css selector>')) becomes frames, text, images and auto-layout in a page or frame. Flexbox becomes auto-layout with fill, hug or fixed sizing as the browser measured it (layout: \"auto\", the default), or every box is placed where the browser put it (\"absolute\"). Backgrounds, uniform borders, radii, box shadows, opacity, fonts and local or data: images are written; what is not (a gradient, a transform, an inline SVG, a remote image) is listed under not_imported, with its element. One call.",
      "live": "cannot",
      "there": "Not on the open file in Figma: not built for the open file yet.",
      "arguments": [

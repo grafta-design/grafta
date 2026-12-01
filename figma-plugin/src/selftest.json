@@ -1,5 +1,5 @@
 {
-  "about": "Recorded by crates/toolkit/tests/selftest.rs from the calls in crates/toolkit/tests/selftest/calls.json, on web/public/sample/order.fig. GRAFTA_RECORD=1 cargo test -p grafta-toolkit --test selftest records it again.",
+  "about": "Recorded by crates/toolkit/tests/selftest.rs from the calls in crates/toolkit/tests/selftest/calls.json, on docs/sample/order.fig. GRAFTA_RECORD=1 cargo test -p grafta-toolkit --test selftest records it again.",
   "cases": [
     {
       "args": {
