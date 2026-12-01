@@ -1,6 +1,7 @@
 #!/bin/sh
-# Build grafta's browser reader into web/public/reader/: the module, its
-# JavaScript, and the fonts it draws with.
+# Build grafta's browser reader into target/web-reader/: the module, its
+# JavaScript, and the fonts it draws with. The website (grafta-design/grafta-web)
+# copies it from there.
 #
 #   scripts/web-reader.sh
 #
@@ -10,7 +11,7 @@
 set -eu
 
 ROOT=$(cd "$(dirname "$0")/.." && pwd)
-OUT="$ROOT/web/public/reader"
+OUT="$ROOT/target/web-reader"
 # Row 102's probe measured 1.6 MB gzip with these settings.
 BUDGET_GZIP=1677722
 # The drawing recurses per layer; natively it runs on a 64 MiB thread

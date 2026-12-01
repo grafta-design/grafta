@@ -22,7 +22,7 @@
   ],
   "packages": {
     ".": {
-      "exclude-paths": [".claude", "docs", "web"]
+      "exclude-paths": [".claude", "docs"]
     }
   }
 }

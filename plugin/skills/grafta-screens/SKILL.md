@@ -56,7 +56,7 @@ where a value matches one. Do not round or "improve" values on the way.
 ## 4. From an HTML page
 
 1. Take a layout snapshot: `snapshot.sh page.html page.json 'main'` (headless
-   Chrome, from https://n0ss4.github.io/grafta/snapshot.sh), or in a browser tool
+   Chrome, from https://grafta.design/snapshot.sh), or in a browser tool
    run grafta's `snapshot.js` and save `JSON.stringify(graftaSnapshot('main'))`.
 2. `import_layout { parent, snapshot: "page.json" }`. Flexbox becomes auto-layout;
    `layout: "absolute"` places each box where the browser put it instead.

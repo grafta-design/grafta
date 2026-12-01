@@ -34,6 +34,6 @@ In CI, without a model: `grafta tool --batch` with `open_file` then `export_toke
 
 Every tool, with its arguments, is in the [tool reference](../TOOLS.md),
 generated from the server's own tool list
-([on the website](https://n0ss4.github.io/grafta/tools/)); `grafta tool`
+([on the website](https://grafta.design/tools/)); `grafta tool`
 lists them in a terminal.
 

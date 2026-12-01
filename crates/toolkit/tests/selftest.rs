@@ -11,7 +11,7 @@ use toolkit::edge::batch;
 use toolkit::{edge, Output};
 
 const RECORD: &str = "GRAFTA_RECORD";
-const SAMPLE: &str = "../../web/public/sample/order.fig";
+const SAMPLE: &str = "../../docs/sample/order.fig";
 const CALLS: &str = "tests/selftest/calls.json";
 const RECORDING: &str = "../../figma-plugin/src/selftest.json";
 
@@ -76,7 +76,7 @@ fn recording() -> Value {
         cases.push(Value::Object(case));
     }
     json!({
-        "about": "Recorded by crates/toolkit/tests/selftest.rs from the calls in crates/toolkit/tests/selftest/calls.json, on web/public/sample/order.fig. GRAFTA_RECORD=1 cargo test -p grafta-toolkit --test selftest records it again.",
+        "about": "Recorded by crates/toolkit/tests/selftest.rs from the calls in crates/toolkit/tests/selftest/calls.json, on docs/sample/order.fig. GRAFTA_RECORD=1 cargo test -p grafta-toolkit --test selftest records it again.",
         "not_compared": NOT_COMPARED.iter().map(|(k, why)| (k.to_string(), json!(why))).collect::<Map<_, _>>(),
         "cases": cases,
     })

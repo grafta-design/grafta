@@ -1,8 +1,0 @@
-build
-.react-router
-public
-src/generated
-package-lock.json
-playwright-report
-test-results
-.lighthouseci

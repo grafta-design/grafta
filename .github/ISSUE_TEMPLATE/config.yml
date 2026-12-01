@@ -4,5 +4,5 @@ contact_links:
     url: https://github.com/n0ss4/grafta/security/advisories/new
     about: Report it privately, as SECURITY.md says.
   - name: Tool reference
-    url: https://n0ss4.github.io/grafta/tools/
+    url: https://grafta.design/tools/
     about: Every tool and its arguments.

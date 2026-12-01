@@ -44,27 +44,29 @@ so a ladder produces the same file every time.
 
 ## The showcase and the brand
 
-The README's pictures and the site's social card are drawn by grafta:
-`docs/showcase/showcase.py` and `docs/showcase/card.py` write batches, and
+The README's pictures are drawn by grafta: `docs/showcase/showcase.py` writes a
+batch, and
 
 ```bash
 scripts/showcase.sh path/to/any.fig
 ```
 
-runs them and writes `docs/assets/showcase-*.png` and `docs/assets/card.png`
-(and `ladder/showcase.fig` and `ladder/card.fig`, to open in Figma).
+runs it and writes `docs/assets/showcase-*.png` (and `ladder/showcase.fig`, to
+open in Figma).
 The `.fig` lends only its format. Inter and Inter Display must be installed.
 
 ## The website and the tool reference
 
-`web/` is the website: React and TypeScript, every page pre-rendered to HTML
-at build time, published by `.github/workflows/pages.yml`. How it is laid out
-and the commands to work on it are in [web/README.md](../web/README.md).
+The website, [grafta.design](https://grafta.design), is its own repository:
+[grafta-design/grafta-web](https://github.com/grafta-design/grafta-web). It builds
+from this one's `main`: the changelog, `docs/tools.json`, `docs/assets`,
+`docs/brand`, `docs/sample`, the install and snapshot scripts, and the browser
+reader that `scripts/web-reader.sh` writes to `target/web-reader/`.
 
 What grafta produces is generated, never typed in, and checked:
 
 ```bash
-python3 scripts/tool-reference.py target/release/grafta   # docs/TOOLS.md and web/src/generated/tools.json; CI checks them
+python3 scripts/tool-reference.py target/release/grafta   # docs/TOOLS.md and docs/tools.json; CI checks them
 ```
 
 ## Branches and commits
@@ -89,8 +91,8 @@ apart. `conventions.yml` checks the branch, the title and the target.
 | `feat!`, or a `BREAKING CHANGE:` footer | minor before 1.0, major after |
 | `docs`, `chore`, `ci`, `refactor`, `test`, `build`, `style` | none |
 
-A commit that touches nothing but `web/` or `docs/` makes no release, whatever its
-type: the website deploys from `main` by itself.
+A commit that touches nothing but `.claude/` or `docs/` makes no release, whatever
+its type.
 
 What CI runs depends on the paths a change touches, not on its type. The
 `changes` job in `ci.yml` decides it with `git diff`, and prints the files and
@@ -99,8 +101,7 @@ what it decided:
 | A change to | Runs |
 |---|---|
 | prose: Markdown, `docs/`, issue templates | nothing |
-| the README, `docs/TOOLS.md`, `web/src/content`, `components`, `routes` | `packaging`, whose checks read them, and `web` for the site's |
-| `web/`, `CHANGELOG.md`, `docs/assets`, `docs/brand`, the install scripts | `web` |
+| the README, `docs/TOOLS.md`, `docs/tools.json` | `packaging`, whose checks read them |
 | `crates/`, `Cargo.toml`, `Cargo.lock`, or a file no rule names | `test` on three systems, and `packaging` |
 | npm, the plugins, `server.json`, `scripts/`, the release workflows | `packaging` |
 | `ci.yml` itself, or a run started by hand | everything |

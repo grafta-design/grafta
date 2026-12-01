@@ -5,7 +5,7 @@ sized fill, hug or fixed as the browser measured it. grafta runs no browser; a
 browser takes a snapshot of what it laid out, and grafta reads that.
 
 ```bash
-curl -fsSLO https://n0ss4.github.io/grafta/snapshot.sh && curl -fsSLO https://n0ss4.github.io/grafta/snapshot.js
+curl -fsSLO https://grafta.design/snapshot.sh && curl -fsSLO https://grafta.design/snapshot.js
 sh snapshot.sh page.html page.json 'main'     # headless Chrome; a CSS selector picks the part
 ```
 

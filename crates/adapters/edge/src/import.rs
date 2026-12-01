@@ -16,7 +16,7 @@ impl Tool for ImportLayout {
     }
     fn description(&self) -> &'static str {
         "Write a web page's layout as design layers: a layout snapshot (JSON from grafta's \
-         snapshot.js, https://n0ss4.github.io/grafta/snapshot.js, run in a browser on the page: \
+         snapshot.js, https://grafta.design/snapshot.js, run in a browser on the page: \
          graftaSnapshot('<css selector>')) becomes frames, text, images and \
          auto-layout in a page or frame. Flexbox becomes auto-layout with fill, hug or fixed \
          sizing as the browser measured it (layout: \"auto\", the default), or every box is \

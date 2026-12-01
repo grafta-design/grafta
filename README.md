@@ -1,5 +1,5 @@
 <p align="center">
-  <a href="https://n0ss4.github.io/grafta/">
+  <a href="https://grafta.design/">
     <img src=".github/readme/icon.svg" width="80" height="80" alt="grafta logo" />
   </a>
 </p>
@@ -13,7 +13,7 @@
   <a href="docs/guides/in-figma.md">In Figma</a>&ensp;
   <a href="docs/TOOLS.md">Tools</a>&ensp;
   <a href="#documentation">Docs</a>&ensp;
-  <a href="https://n0ss4.github.io/grafta/">Website</a>
+  <a href="https://grafta.design/">Website</a>
 </p>
 
 <p align="center">

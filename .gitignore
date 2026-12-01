@@ -33,23 +33,5 @@ node_modules/
 /fixtures/golden/
 __pycache__/
 
-# The website: dependencies, builds, and copies made by web/scripts/sync-public.mjs
-/web/node_modules/
-/web/build/
-/web/.react-router/
-/web/playwright-report/
-/web/test-results/
-/web/.lighthouseci/
-/web/public/assets/
-/web/public/brand/
-/web/public/install.sh
-/web/public/install.ps1
-/web/public/snapshot.js
-/web/public/snapshot.sh
-# The browser reader, built by scripts/web-reader.sh.
-/web/public/reader/
-# Tracked even where a global ignore names lib/ directories.
-!/web/src/lib/
-
 # Raw session recordings: transcripts with local paths
 docs/showcase/recordings/

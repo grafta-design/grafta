@@ -83,7 +83,7 @@ def manifest(version_, tools_):
             "Get a `.fig` from Figma with *File → Save local copy…*, then ask Claude to open it."
         ),
         "author": {"name": "Nossair Ghazouani", "url": "https://github.com/n0ss4"},
-        "homepage": "https://n0ss4.github.io/grafta",
+        "homepage": "https://grafta.design",
         "documentation": "https://github.com/n0ss4/grafta#readme",
         "support": "https://github.com/n0ss4/grafta/issues",
         "repository": {"type": "git", "url": "https://github.com/n0ss4/grafta"},

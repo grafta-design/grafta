@@ -5,7 +5,7 @@
     python3 scripts/tool-reference.py target/release/grafta --check   # exits 1 if it differs
 
 It asks `grafta mcp` for `tools/list`, as a client does, and writes
-docs/TOOLS.md and the website's web/src/generated/tools.json from the answer,
+docs/TOOLS.md and docs/tools.json, which the website builds from, from the answer,
 with what each tool does on a file open in Figma from figma-plugin/src/contract.json,
 which grafta writes from `Tool::live` (`GRAFTA_RECORD=1 cargo test -p grafta-mcp`). Nothing in them is written
 by hand but the families the tools are grouped in, so CI can tell when a
@@ -18,7 +18,7 @@ import sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 MARKDOWN = ROOT / "docs" / "TOOLS.md"
-DATA = ROOT / "web" / "src" / "generated" / "tools.json"
+DATA = ROOT / "docs" / "tools.json"
 CONTRACT = ROOT / "figma-plugin" / "src" / "contract.json"
 
 # The families of docs/guides/what-to-ask.md, in its order. A tool the server lists and no family

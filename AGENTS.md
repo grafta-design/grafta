@@ -1,7 +1,7 @@
 # grafta
 
-Read and write Figma files, exactly and offline, as an MCP server in Rust, with a
-website in `web/`. Layout: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md). The fuller
+Read and write Figma files, exactly and offline, as an MCP server in Rust. The
+website is its own repository, grafta-design/grafta-web. Layout: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md). The fuller
 guide this summarises: [docs/CONTRIBUTING.md](docs/CONTRIBUTING.md).
 
 ## Before proposing a change
@@ -38,8 +38,9 @@ on the open file has no function in the panel.
 - Squash pull requests into `develop`. Merge `develop` into `main` with a merge commit.
 - Do not edit `CHANGELOG.md` or the version in any file by hand: the release pull
   request writes both.
-- release-please skips commits that only touch `.claude/`, `docs/` or `web/`: the website is not a release. It can skip folders only, so a pull request
-  that also touches a file outside them (the README, a script) counts: title it
+- release-please skips commits that only touch `.claude/` or `docs/`. It can skip
+  folders only, so a pull request that also touches a file outside them (the
+  README, a script) counts: title it
   `docs:` or `chore:` unless it changes grafta itself. To recount a merged one, put
   `BEGIN_COMMIT_OVERRIDE`, the new title and `END_COMMIT_OVERRIDE` in its
   description.
