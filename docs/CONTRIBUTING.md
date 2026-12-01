@@ -44,15 +44,15 @@ so a ladder produces the same file every time.
 
 ## The showcase and the brand
 
-The README's pictures and the site's social card are drawn by grafta:
-`docs/showcase/showcase.py` and `docs/showcase/card.py` write batches, and
+The README's pictures are drawn by grafta: `docs/showcase/showcase.py` writes a
+batch, and
 
 ```bash
 scripts/showcase.sh path/to/any.fig
 ```
 
-runs them and writes `docs/assets/showcase-*.png` and `docs/assets/card.png`
-(and `ladder/showcase.fig` and `ladder/card.fig`, to open in Figma).
+runs it and writes `docs/assets/showcase-*.png` (and `ladder/showcase.fig`, to
+open in Figma).
 The `.fig` lends only its format. Inter and Inter Display must be installed.
 
 ## The website and the tool reference
