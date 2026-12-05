@@ -6,7 +6,7 @@ description: Run grafta's tools from a terminal or a script without a model - on
 # grafta from a terminal: `grafta tool` and batches
 
 `grafta tool` runs the same tools the MCP server gives a model, without one. The
-`grafta` binary comes from Homebrew (`brew install n0ss4/tap/grafta`), the install
+`grafta` binary comes from Homebrew (`brew install grafta-design/tap/grafta`), the install
 script, `cargo install grafta`, or `npx -y grafta tool …` with Node.js.
 
 ## One call

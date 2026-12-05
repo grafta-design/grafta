@@ -2,7 +2,7 @@
 
 What grafta does today is in the [README](../README.md) and the
 [changelog](../CHANGELOG.md). This is what comes next, in no promised order.
-Tell us what you need in the [issues](https://github.com/n0ss4/grafta/issues).
+Tell us what you need in the [issues](https://github.com/grafta-design/grafta/issues).
 
 ## Drawing
 

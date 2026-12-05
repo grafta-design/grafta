@@ -2,9 +2,9 @@
 
 | Where | Run | Needs |
 |---|---|---|
-| **Claude Desktop** | download [`grafta.mcpb`](https://github.com/n0ss4/grafta/releases/latest/download/grafta.mcpb) and open it | nothing else |
-| **Claude Code** | `/plugin install grafta --marketplace n0ss4/grafta` | Node.js 18+ |
-| **ChatGPT desktop, Codex** | `codex plugin marketplace add n0ss4/grafta@main && codex plugin add grafta@grafta` | Node.js 18+ |
+| **Claude Desktop** | download [`grafta.mcpb`](https://github.com/grafta-design/grafta/releases/latest/download/grafta.mcpb) and open it | nothing else |
+| **Claude Code** | `/plugin install grafta --marketplace grafta-design/grafta` | Node.js 18+ |
+| **ChatGPT desktop, Codex** | `codex plugin marketplace add grafta-design/grafta@main && codex plugin add grafta@grafta` | Node.js 18+ |
 | **OpenCode** | `opencode mcp add grafta --global -- npx -y grafta mcp` | Node.js 18+ |
 
 Claude Desktop installs the bundle from *Settings → Extensions*. The Claude Code plugin registers the server and teaches the model how to use it. For OpenCode, `--global` registers it for every project; leave it out for the current one only.
@@ -13,9 +13,9 @@ Claude Desktop installs the bundle from *Settings → Extensions*. The Claude Co
 
 | Platform | Command |
 |---|---|
-| macOS, Linux | `curl -fsSL https://raw.githubusercontent.com/n0ss4/grafta/main/install.sh \| sh` |
-| Homebrew | `brew install n0ss4/tap/grafta` |
-| Windows | `irm https://raw.githubusercontent.com/n0ss4/grafta/main/install.ps1 \| iex` |
+| macOS, Linux | `curl -fsSL https://raw.githubusercontent.com/grafta-design/grafta/main/install.sh \| sh` |
+| Homebrew | `brew install grafta-design/tap/grafta` |
+| Windows | `irm https://raw.githubusercontent.com/grafta-design/grafta/main/install.ps1 \| iex` |
 | npm | `npx -y grafta mcp` |
 | Rust | `cargo install grafta` |
 

@@ -2,7 +2,7 @@
 
 To work on the file you have open in Figma's desktop app, add grafta's panel to Figma once. grafta must be installed in your AI app ([Install](../INSTALL.md)), the same release as the panel.
 
-1. Download [`grafta-figma-plugin.zip`](https://github.com/n0ss4/grafta/releases/latest/download/grafta-figma-plugin.zip) and unzip it.
+1. Download [`grafta-figma-plugin.zip`](https://github.com/grafta-design/grafta/releases/latest/download/grafta-figma-plugin.zip) and unzip it.
 2. In Figma's desktop app: *Plugins → Development → Import plugin from manifest…*, and choose the `manifest.json` in that folder.
 3. Open a file, then *Plugins → Development → grafta*. The panel looks for grafta on your computer.
 4. With your AI app running grafta, the panel finds it and asks whether to allow it. Click **Allow**: it does not ask again on this computer.
