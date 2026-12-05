@@ -4,6 +4,13 @@ What changed for someone using grafta, newest first. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versions follow
 [Semantic Versioning](https://semver.org/).
 
+## [0.7.1](https://github.com/grafta-design/grafta/compare/v0.7.0...v0.7.1) (2026-12-05)
+
+
+### Fixed
+
+* Homebrew installs grafta from grafta-design/tap, and the packages link to grafta-design/grafta ([dafad52](https://github.com/grafta-design/grafta/commit/dafad52dd2abaa93e0638504e3be8009e7bd1141))
+
 ## [0.7.0](https://github.com/n0ss4/grafta/compare/v0.6.0...v0.7.0) (2026-11-25)
 
 
