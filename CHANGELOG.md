@@ -4,6 +4,78 @@ What changed for someone using grafta, newest first. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versions follow
 [Semantic Versioning](https://semver.org/).
 
+## [0.7.1](https://github.com/grafta-design/grafta/compare/v0.7.1...v0.7.1) (2026-12-05)
+
+
+### Added
+
+* check_contrast on the open Figma file, over Figma's own drawing (122) ([#89](https://github.com/grafta-design/grafta/issues/89)) ([69d3299](https://github.com/grafta-design/grafta/commit/69d32990b7ea9f37f0131aed82a97d3c55743062))
+* **cli:** make grafta tool readable in a terminal ([#35](https://github.com/grafta-design/grafta/issues/35)) ([6b2587d](https://github.com/grafta-design/grafta/commit/6b2587dd41eef21714a78796398eccfb4a69d45b))
+* components, variables and styles on the open Figma file (114, phase 4) ([#77](https://github.com/grafta-design/grafta/issues/77)) ([627d791](https://github.com/grafta-design/grafta/commit/627d791638a708b6dae1721be1451f90f47d5393))
+* export_tokens, a file's variables as W3C Design Tokens ([#71](https://github.com/grafta-design/grafta/issues/71)) ([5e4916a](https://github.com/grafta-design/grafta/commit/5e4916a45abb58583fd393c4d625327ba146e9b9))
+* grafta 0.1.0 ([f3dd614](https://github.com/grafta-design/grafta/commit/f3dd61472b04dbe1316668f348f9c0a9bc41680d))
+* grafta in the browser, the read tools compiled to WebAssembly ([#70](https://github.com/grafta-design/grafta/issues/70)) ([c14b480](https://github.com/grafta-design/grafta/commit/c14b4802241d7fbdb47b23ac520bfef384759ecc))
+* grafta's panel in Figma reads and changes the open file (114, phase 3) ([#76](https://github.com/grafta-design/grafta/issues/76)) ([7e96c38](https://github.com/grafta-design/grafta/commit/7e96c3825d9ebdaf1ead128f2e3463ebf5ad8a2d))
+* list_screens, a page's screens as a person sees them ([#69](https://github.com/grafta-design/grafta/issues/69)) ([fcd81cc](https://github.com/grafta-design/grafta/commit/fcd81cc5c1d608b04f066156254c57de76efed20))
+* **plugin:** install in the ChatGPT desktop app and Codex ([#10](https://github.com/grafta-design/grafta/issues/10)) ([b36416c](https://github.com/grafta-design/grafta/commit/b36416c852e42f30b5aaf251507945e19efe96a1))
+* read a prototype: reactions, flows, scrolling and overlays ([#63](https://github.com/grafta-design/grafta/issues/63)) ([2f65551](https://github.com/grafta-design/grafta/commit/2f65551b3e2092baa2d2429a3100975382f2d0cc))
+* **release:** publish to the official MCP registry ([#32](https://github.com/grafta-design/grafta/issues/32)) ([504063d](https://github.com/grafta-design/grafta/commit/504063d42e9c35f38909a0f445c5e657783ffb65))
+* **save:** leave out images and blobs nothing names ([#11](https://github.com/grafta-design/grafta/issues/11)) ([323ca47](https://github.com/grafta-design/grafta/commit/323ca47d144414fbbbf629672e679cd89dbdea00))
+* search_nodes finds layers by their text, style, variable or component (123) ([#97](https://github.com/grafta-design/grafta/issues/97)) ([aa117d7](https://github.com/grafta-design/grafta/commit/aa117d7411b1e7fd09a26ab953f7fa9e40e0254b))
+* skills in the Claude Code plugin for auditing, building screens, design systems, handoff and batch runs (133) ([#99](https://github.com/grafta-design/grafta/issues/99)) ([69e99a9](https://github.com/grafta-design/grafta/commit/69e99a99b6fe9a429adb467ef5676f9dd8d4fb0f))
+* the bridge and the port for the open Figma file (114, phase 2) ([#75](https://github.com/grafta-design/grafta/issues/75)) ([97c8a75](https://github.com/grafta-design/grafta/commit/97c8a75fbd9e1af534af7580844645bc0b136a15))
+* the Figma panel's new look (114) ([#80](https://github.com/grafta-design/grafta/issues/80)) ([48d33bd](https://github.com/grafta-design/grafta/commit/48d33bd5ee9e272654e5aab6174a21051a09d041))
+* the panel and grafta check they speak the same protocol ([#82](https://github.com/grafta-design/grafta/issues/82)) ([1e50450](https://github.com/grafta-design/grafta/commit/1e504507b141bd650ddce1ee590388f7e6fdb2c5))
+* the panel v2: requests before and after, revert, Ask me first, protected layers ([#83](https://github.com/grafta-design/grafta/issues/83)) ([b346eb0](https://github.com/grafta-design/grafta/commit/b346eb05d99f4c5cc95e811b50989b8165f5ff8a))
+* the rest of the tools on the open Figma file, and the self-test (114, phase 5) ([#78](https://github.com/grafta-design/grafta/issues/78)) ([7fdfee4](https://github.com/grafta-design/grafta/commit/7fdfee43bf123329f52a25b905bf34659a76c692))
+* **web:** a tool reference to find your way in ([#53](https://github.com/grafta-design/grafta/issues/53)) ([dc18f97](https://github.com/grafta-design/grafta/commit/dc18f9734802ce2e03ceecf752458bab95fd310f))
+* **web:** each product's file by its own idea ([#54](https://github.com/grafta-design/grafta/issues/54)) ([efc29d2](https://github.com/grafta-design/grafta/commit/efc29d25f7d125982d1223c4677d7aed0f2d03e1))
+* **web:** open a Figma file in the browser ([#72](https://github.com/grafta-design/grafta/issues/72)) ([92d4d15](https://github.com/grafta-design/grafta/commit/92d4d15bcb3b6a2b10d62ab1d30a2b9efa2d6071))
+* write a prototype: reactions, flows, scrolling and overlays ([#64](https://github.com/grafta-design/grafta/issues/64)) ([7b95bfc](https://github.com/grafta-design/grafta/commit/7b95bfc641e53a1897fa230fe06c74f8dda3c935))
+
+
+### Fixed
+
+* a bound paint keeps its opacity when set on the open Figma file (131) ([#94](https://github.com/grafta-design/grafta/issues/94)) ([86a83ef](https://github.com/grafta-design/grafta/commit/86a83effe04f1b9c1615e48b49715404ff906a47))
+* a bound paint takes its variable's colour in the layer's mode on the open Figma file (132) ([#98](https://github.com/grafta-design/grafta/issues/98)) ([1bb29b6](https://github.com/grafta-design/grafta/commit/1bb29b68ee5d02c60c727fcd35c781783e35e6a5))
+* a component's own layer deleted when only instances' caches name it (125) ([#92](https://github.com/grafta-design/grafta/issues/92)) ([0f25a00](https://github.com/grafta-design/grafta/commit/0f25a00ebb3686b7babe49e004e6752f8fad47d7))
+* a duplicated layer's interactions are its own ([#65](https://github.com/grafta-design/grafta/issues/65)) ([2e41735](https://github.com/grafta-design/grafta/commit/2e41735d53b12b83dea2692c48a5159d3cd6a222))
+* a Figma plan's mode limit said plainly on the open file (124) ([#88](https://github.com/grafta-design/grafta/issues/88)) ([8150ad4](https://github.com/grafta-design/grafta/commit/8150ad49d43792da13d4e26a3f2cdac99b8a6bac))
+* a paint bound by its variable alone on the open Figma file (120) ([#86](https://github.com/grafta-design/grafta/issues/86)) ([f54102c](https://github.com/grafta-design/grafta/commit/f54102c95ce16fc1f21da02ca320d35db8e80da6))
+* a text's line height and sizing read and written as Figma does (116) ([#81](https://github.com/grafta-design/grafta/issues/81)) ([650e468](https://github.com/grafta-design/grafta/commit/650e468ff8a50d4c9722b6f1284458d7af65a62a))
+* a vector scaled to its box on the open Figma file (129) ([#90](https://github.com/grafta-design/grafta/issues/90)) ([e1ea97e](https://github.com/grafta-design/grafta/commit/e1ea97edc527410627337e3d777452def34e1029))
+* a vector's constraints at Figma's default on the open file (130) ([#91](https://github.com/grafta-design/grafta/issues/91)) ([19c32a1](https://github.com/grafta-design/grafta/commit/19c32a14db675208235db9cc6e510ba20495f5f5))
+* a vector's stroke centred on its path in the open Figma file (118) ([#85](https://github.com/grafta-design/grafta/issues/85)) ([c030c1d](https://github.com/grafta-design/grafta/commit/c030c1db67d35bca99c76e0f9ece3b428c76849c))
+* **components:** save a layer bound to a property ([#12](https://github.com/grafta-design/grafta/issues/12)) ([3dc4c82](https://github.com/grafta-design/grafta/commit/3dc4c823edb935368735c9c40c2726bae1579341))
+* **contrast:** measure only the colours a text shows ([bd79780](https://github.com/grafta-design/grafta/commit/bd79780966663d5e246e2f7435c6330ff5ee4bfa))
+* create_component on the open Figma file says the component's new id (127) ([#93](https://github.com/grafta-design/grafta/issues/93)) ([d494eb0](https://github.com/grafta-design/grafta/commit/d494eb0ffd1f1d9acdfe986dc272f0de333443d9))
+* Homebrew installs grafta from grafta-design/tap, and the packages link to grafta-design/grafta ([dafad52](https://github.com/grafta-design/grafta/commit/dafad52dd2abaa93e0638504e3be8009e7bd1141))
+* **journal:** edits saved elsewhere are not recovered into the source ([bd79780](https://github.com/grafta-design/grafta/commit/bd79780966663d5e246e2f7435c6330ff5ee4bfa))
+* **order:** keep order keys short, and give each child its own ([#25](https://github.com/grafta-design/grafta/issues/25)) ([bc0d84e](https://github.com/grafta-design/grafta/commit/bc0d84e07248c0e75891a0157e233212a64bdf70))
+* **read:** give a vector's paths when only its network is stored ([#30](https://github.com/grafta-design/grafta/issues/30)) ([5a91904](https://github.com/grafta-design/grafta/commit/5a919047edaff9460e6a120feff83cdd731d008f))
+* **release:** find the bundle's binaries when named without a path ([af32119](https://github.com/grafta-design/grafta/commit/af321195527bdaa26e64d8360d824150f8172f39))
+* **release:** publish every crate to crates.io, in order ([6b031d4](https://github.com/grafta-design/grafta/commit/6b031d45a073bccbd6b85bccceda1019d14d2871))
+* **release:** publish npm packages by path, and skip what is there ([dc2c0aa](https://github.com/grafta-design/grafta/commit/dc2c0aaf17d334be6576beab3327cc324b3d0435))
+* **render:** draw alone a character its font lacks, and name it ([#20](https://github.com/grafta-design/grafta/issues/20)) ([f8d2df7](https://github.com/grafta-design/grafta/commit/f8d2df7b52be1e7248e3f2ebee3f730bef5a1346))
+* **render:** draw the linear blend modes as the nearest the renderer has ([#28](https://github.com/grafta-design/grafta/issues/28)) ([4ef0976](https://github.com/grafta-design/grafta/commit/4ef097619f78a3903fa4452ce31f3002f2c590b4))
+* **render:** draw the spaces a text run or line starts with ([#19](https://github.com/grafta-design/grafta/issues/19)) ([6626a26](https://github.com/grafta-design/grafta/commit/6626a261738b3100694aa5dc1ed751f104903d32))
+* rich text, lists and component properties on the open Figma file (117) ([#84](https://github.com/grafta-design/grafta/issues/84)) ([0b479c6](https://github.com/grafta-design/grafta/commit/0b479c6912a7766bb62364734d76bbddbf478c78))
+* **save:** read and save a file of many repeated layers ([#21](https://github.com/grafta-design/grafta/issues/21)) ([b1f71cb](https://github.com/grafta-design/grafta/commit/b1f71cb5cfc32d452ac17833fd066756d6f3290f))
+* **security:** bound a message's values by its packed size ([#22](https://github.com/grafta-design/grafta/issues/22)) ([df609b1](https://github.com/grafta-design/grafta/commit/df609b14e2458f481d43d5722ad40dd21119ce3c))
+* set_properties says a frame given layoutMode alone hugs its children (121) ([#87](https://github.com/grafta-design/grafta/issues/87)) ([60a6627](https://github.com/grafta-design/grafta/commit/60a6627ce27b9950c1089c8799b3c490ca151d40))
+* **shapes:** take an image paint when a shape or vector is made ([#15](https://github.com/grafta-design/grafta/issues/15)) ([e927895](https://github.com/grafta-design/grafta/commit/e92789528badf494226feadf7799f37ef8011be8))
+* **style:** fillStyle null keeps the colours of a text's runs ([bd79780](https://github.com/grafta-design/grafta/commit/bd79780966663d5e246e2f7435c6330ff5ee4bfa))
+* **toolkit:** save a new file where it was made, while it is still empty ([495a0a6](https://github.com/grafta-design/grafta/commit/495a0a60187186dcbe0eac613f5b61ec41025a06))
+* **tools:** refuse an argument a tool does not take ([bd79780](https://github.com/grafta-design/grafta/commit/bd79780966663d5e246e2f7435c6330ff5ee4bfa))
+* **video:** the auto layout values in Figma's panel, one row each ([#55](https://github.com/grafta-design/grafta/issues/55)) ([31ad114](https://github.com/grafta-design/grafta/commit/31ad1141a7a64746d6c8124d7f1830053cb81308))
+
+
+### Changed
+
+* **save:** write the message in zstd, as Figma does ([#16](https://github.com/grafta-design/grafta/issues/16)) ([85db28c](https://github.com/grafta-design/grafta/commit/85db28c069652037cb33f6dcfb3c33a75d22d1ba))
+* **web:** the video's poster as a small WebP, asked for first ([85cb4fb](https://github.com/grafta-design/grafta/commit/85cb4fbc27b1525ff1c3d45fbf862f123f9f274c))
+* **web:** the video's poster as a small WebP, asked for first ([#60](https://github.com/grafta-design/grafta/issues/60)) ([264dfb2](https://github.com/grafta-design/grafta/commit/264dfb24ac23ed1fecf6cf3fb285540e39be8c11))
+
 ## [0.7.1](https://github.com/grafta-design/grafta/compare/v0.7.0...v0.7.1) (2026-12-05)
 
 
