@@ -1,6 +1,6 @@
 {
   "name": "grafta",
-  "owner": { "name": "Nossair Ghazouani", "url": "https://github.com/n0ss4" },
+  "owner": { "name": "grafta", "url": "https://github.com/grafta-design" },
   "metadata": {
     "description": "grafta: Figma's file format for your agent."
   },

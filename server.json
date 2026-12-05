@@ -1,11 +1,11 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
-  "name": "io.github.n0ss4/grafta",
+  "name": "io.github.grafta-design/grafta",
   "title": "grafta",
   "description": "Talk to any Figma file with your AI: ask what's in it, change it, or turn it into code.",
   "websiteUrl": "https://grafta.design",
   "repository": {
-    "url": "https://github.com/n0ss4/grafta",
+    "url": "https://github.com/grafta-design/grafta",
     "source": "github"
   },
   "version": "0.7.0",
