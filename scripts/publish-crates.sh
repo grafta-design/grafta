@@ -12,7 +12,7 @@ wait_seconds="${GRAFTA_PUBLISH_WAIT:-660}"
 tries=30
 
 published() {
-  [ "$(curl -s -o /dev/null -w '%{http_code}' -A 'grafta-release (github.com/n0ss4/grafta)' \
+  [ "$(curl -s -o /dev/null -w '%{http_code}' -A 'grafta-release (github.com/grafta-design/grafta)' \
     "https://crates.io/api/v1/crates/$1/$version")" = 200 ]
 }
 

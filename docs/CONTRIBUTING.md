@@ -135,7 +135,7 @@ channel whose secret is set:
 | Secret | Channel |
 |---|---|
 | `NPM_TOKEN` | npm: `grafta` and `grafta-<os>-<cpu>` |
-| `HOMEBREW_TAP_TOKEN` | a token that can push to `n0ss4/homebrew-tap` |
+| `HOMEBREW_TAP_TOKEN` | a token that can push to `grafta-design/homebrew-tap` |
 | `CARGO_REGISTRY_TOKEN` | crates.io: `grafta-kiwi` … `grafta` |
 
 The install scripts and the Claude Code plugin need no step: they read the

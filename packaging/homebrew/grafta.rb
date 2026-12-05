@@ -1,12 +1,12 @@
 # Rendered by scripts/homebrew-formula.sh on each release; the copy in
-# n0ss4/homebrew-tap is the one `brew install n0ss4/tap/grafta` reads.
+# grafta-design/homebrew-tap is the one `brew install grafta-design/tap/grafta` reads.
 class Grafta < Formula
   desc "Figma's file format for your agent: read and write .fig files, offline"
   homepage "https://grafta.design"
   version "@VERSION@"
   license "MIT"
 
-  base = "https://github.com/n0ss4/grafta/releases/download/v@VERSION@"
+  base = "https://github.com/grafta-design/grafta/releases/download/v@VERSION@"
 
   on_macos do
     on_arm do

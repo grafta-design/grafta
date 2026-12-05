@@ -1,6 +1,6 @@
 # Install grafta from a GitHub release, on Windows.
 #
-#   irm https://raw.githubusercontent.com/n0ss4/grafta/main/install.ps1 | iex
+#   irm https://raw.githubusercontent.com/grafta-design/grafta/main/install.ps1 | iex
 #
 #   $env:GRAFTA_VERSION      a tag such as v0.1.0 (default: the latest release)
 #   $env:GRAFTA_INSTALL_DIR  where grafta.exe goes (default: ~\.grafta\bin)
@@ -9,7 +9,7 @@
 # anything is installed. Run it again to replace the binary.
 $ErrorActionPreference = 'Stop'
 
-$repo = 'n0ss4/grafta'
+$repo = 'grafta-design/grafta'
 $dir = if ($env:GRAFTA_INSTALL_DIR) { $env:GRAFTA_INSTALL_DIR } else { Join-Path $HOME '.grafta\bin' }
 
 if (-not [Environment]::Is64BitOperatingSystem -or $env:PROCESSOR_ARCHITECTURE -eq 'ARM64') {

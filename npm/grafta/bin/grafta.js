@@ -15,7 +15,7 @@ try {
 } catch {
   console.error(
     `grafta: no prebuilt binary for ${platform}.\n` +
-      "Install one another way: https://github.com/n0ss4/grafta#install, or: cargo install grafta"
+      "Install one another way: https://github.com/grafta-design/grafta#install, or: cargo install grafta"
   );
   process.exit(1);
 }

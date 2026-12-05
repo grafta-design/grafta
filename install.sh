@@ -1,7 +1,7 @@
 #!/bin/sh
 # Install grafta from a GitHub release.
 #
-#   curl -fsSL https://raw.githubusercontent.com/n0ss4/grafta/main/install.sh | sh
+#   curl -fsSL https://raw.githubusercontent.com/grafta-design/grafta/main/install.sh | sh
 #
 #   GRAFTA_VERSION      a tag such as v0.1.0 (default: the latest release)
 #   GRAFTA_INSTALL_DIR  where grafta goes (default: $HOME/.local/bin)
@@ -12,7 +12,7 @@
 # anything is installed. Run it again to replace the binary.
 set -eu
 
-repo="n0ss4/grafta"
+repo="grafta-design/grafta"
 dir="${GRAFTA_INSTALL_DIR:-$HOME/.local/bin}"
 
 fail() { printf 'grafta: %s\n' "$*" >&2; exit 1; }

@@ -4,7 +4,7 @@
 
 Please do not open a public issue. Report it privately through GitHub:
 **Security → Report a vulnerability** on
-[n0ss4/grafta](https://github.com/n0ss4/grafta/security/advisories/new).
+[grafta-design/grafta](https://github.com/grafta-design/grafta/security/advisories/new).
 Include the grafta version (`grafta --version`), your platform, and the
 smallest file or tool call that shows the problem. A file you cannot share can
 be described instead.

@@ -41,9 +41,9 @@ It works on your computer, with no internet and no Figma account. With [its pane
 
 | Your AI app | Run |
 |---|---|
-| **Claude Desktop** | download [`grafta.mcpb`](https://github.com/n0ss4/grafta/releases/latest/download/grafta.mcpb) and open it |
-| **Claude Code** | `/plugin install grafta --marketplace n0ss4/grafta` |
-| **ChatGPT desktop, Codex** | `codex plugin marketplace add n0ss4/grafta@main && codex plugin add grafta@grafta` |
+| **Claude Desktop** | download [`grafta.mcpb`](https://github.com/grafta-design/grafta/releases/latest/download/grafta.mcpb) and open it |
+| **Claude Code** | `/plugin install grafta --marketplace grafta-design/grafta` |
+| **ChatGPT desktop, Codex** | `codex plugin marketplace add grafta-design/grafta@main && codex plugin add grafta@grafta` |
 | **OpenCode** | `opencode mcp add grafta --global -- npx -y grafta mcp` |
 
 Then ask, in words: *Using grafta, what have I selected in Figma?*

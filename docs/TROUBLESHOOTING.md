@@ -43,7 +43,7 @@ xattr -d com.apple.quarantine "$(command -v grafta)"
 ```
 
 Every release's files are listed with their checksums in `SHA256SUMS`, on the
-[releases page](https://github.com/n0ss4/grafta/releases), and the install
+[releases page](https://github.com/grafta-design/grafta/releases), and the install
 script checks them before installing.
 
 ## Your AI app does not show grafta's tools
@@ -251,7 +251,7 @@ do without it. What each plan allows is Figma's to say, on its pricing page.
 
 ## Still stuck
 
-[Open an issue](https://github.com/n0ss4/grafta/issues/new/choose) with what
+[Open an issue](https://github.com/grafta-design/grafta/issues/new/choose) with what
 you did, what you saw, your system, your AI app, and `grafta --version`. If it
 is about a file, say what kind it is and which Figma made it, but attach it
 only if you are allowed to share it.
