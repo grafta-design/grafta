@@ -137,6 +137,7 @@ channel whose secret is set:
 | `NPM_TOKEN` | npm: `grafta` and `grafta-<os>-<cpu>` |
 | `HOMEBREW_TAP_TOKEN` | a token that can push to `grafta-design/homebrew-tap` |
 | `CARGO_REGISTRY_TOKEN` | crates.io: `grafta-kiwi` … `grafta` |
+| `SITE_DEPLOY_TOKEN` | grafta.design: a token with Actions read and write on `grafta-design/grafta-web`, which starts its deploy |
 
 The install scripts and the Claude Code plugin need no step: they read the
 latest release and the repository.

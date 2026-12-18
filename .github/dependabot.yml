@@ -1,11 +1,13 @@
 # Keeps the actions the workflows pin by SHA up to date, the version comment
 # beside each SHA with it. One pull request a week for all of them, for versions
 # out a week or more. Named so conventions.yml takes it as it takes any other:
-# branches ci/github_actions/…, titles "ci: bump …", which make no release.
+# branches ci/github_actions/…, titles "ci: bump …", which make no release, and
+# into develop, since only develop and the release pull request go into main.
 version: 2
 updates:
   - package-ecosystem: github-actions
     directory: /
+    target-branch: develop
     schedule:
       interval: weekly
     cooldown:
