@@ -72,7 +72,8 @@ pub const CHECK_CONTRAST: &str = "the background is Figma's own drawing: the pan
 
 /// What `delete_node` does there.
 pub const DELETE_NODE: &str = "Figma deletes and saves it, so the result has no `unsaved_edits`, and one call is \
-     one undo step there; it is refused while an instance outside it uses a component in it, and a prototype link or \
+     one undo step there; a page goes too, Figma first showing another, unless it is the file's only page; it \
+     is refused while an instance outside it uses a component in it, and a prototype link or \
      an override pointing into it is left to Figma";
 
 /// What `summarize` does there.

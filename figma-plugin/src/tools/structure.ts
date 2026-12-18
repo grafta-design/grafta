@@ -154,6 +154,12 @@ export async function deleteNode(args: Args): Promise<unknown> {
   // As on a file: refused while something else still points at it.
   const using = await users(layers);
   if (using.length) throw new Error(`${ids[0]} is still used by ${using.slice(0, 10).join(", ")}${using.length > 10 ? ` and ${using.length - 10} more` : ""}; delete them too with \`also\`, or first`);
+  // As on a file: a document keeps one page. Figma refuses to remove the page
+  // it shows, so the view moves to one that stays first.
+  const pages = going.filter((n): n is PageNode => n.type === "PAGE");
+  const staying = figma.root.children.filter((p) => !pages.includes(p));
+  if (pages.length && !staying.length) throw new Error("that is the file's only page; a file needs one");
+  if (pages.includes(figma.currentPage)) await figma.setCurrentPageAsync(staying[0]);
   const removed: string[] = [];
   for (const node of going) {
     if (node.removed) continue;
