@@ -1,6 +1,7 @@
 // Moving, copying, grouping and deleting on the open file, each answered in
 // the tool's result keys.
 import { Args, nodeFor, num } from "./nodes";
+import { refuseInUse, Token, tokensFor } from "./removal";
 
 type Parent = BaseNode & ChildrenMixin;
 
@@ -148,7 +149,12 @@ async function users(going: SceneNode[]): Promise<string[]> {
 export async function deleteNode(args: Args): Promise<unknown> {
   const ids = [String(args.id), ...(Array.isArray(args.also) ? args.also.map(String) : [])];
   const going: BaseNode[] = [];
-  for (const id of ids) going.push(await nodeFor(id));
+  const tokens: Token[] = [];
+  for (const id of ids) {
+    const named = await tokensFor(id);
+    if (named) tokens.push(...named.filter((t) => !tokens.some((k) => k.figmaId === t.figmaId)));
+    else going.push(await nodeFor(id));
+  }
   const layers = going.filter((n): n is SceneNode => n.type !== "PAGE" && n.type !== "DOCUMENT");
   if (going.some((n) => n.type === "DOCUMENT")) throw new Error("the document itself is not deleted");
   // As on a file: refused while something else still points at it.
@@ -159,13 +165,16 @@ export async function deleteNode(args: Args): Promise<unknown> {
   const pages = going.filter((n): n is PageNode => n.type === "PAGE");
   const staying = figma.root.children.filter((p) => !pages.includes(p));
   if (pages.length && !staying.length) throw new Error("that is the file's only page; a file needs one");
+  if (tokens.length) await refuseInUse(tokens, going);
   if (pages.includes(figma.currentPage)) await figma.setCurrentPageAsync(staying[0]);
-  const removed: string[] = [];
+  const removed: string[] = tokens.map((t) => t.shown);
   for (const node of going) {
     if (node.removed) continue;
     removed.push(node.id);
     if ("findAll" in node) removed.push(...(node as ChildrenMixin).findAll(() => true).map((n) => n.id));
     node.remove();
   }
+  // After the layers, so none of them is left using what goes.
+  for (const token of tokens) token.remove();
   return { removed };
 }

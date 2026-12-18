@@ -160,7 +160,9 @@ impl Tool for DeleteNode {
          layers), naming who. A layer inside a component goes from every instance of it, \
          unless an instance overrides it. `also` deletes more nodes in \
          the same call: what they point at among themselves does not count, so components \
-         that use each other can go together."
+         that use each other can go together. A local style, variable or variable collection \
+         goes the same way, by the id list_styles or list_variables gives, a collection with \
+         its variables; refused while a layer, a style or another variable uses it."
     }
     fn input_schema(&self) -> Value {
         schema(

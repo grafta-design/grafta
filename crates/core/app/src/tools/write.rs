@@ -283,8 +283,20 @@ impl Command for DeleteNode {
     fn run(&self, kit: &mut Toolkit) -> Result<Output, ToolError> {
         let session = kit.session_mut(&self.handle)?;
         let mut roots: Vec<(Guid, Option<Guid>)> = Vec::new();
+        // Styles, variables and collections are node changes too, kept apart
+        // from the layers; a collection takes its variables with it.
+        let mut tokens: Vec<Guid> = Vec::new();
         let mut pages_going = 0;
         for name in std::iter::once(&self.id).chain(&self.also) {
+            if let Some(token) = token_at(session, name) {
+                let collection = session.graph.collections.get(&token);
+                for id in std::iter::once(token).chain(collection.into_iter().flat_map(|c| c.variable_ids.iter().copied())) {
+                    if !tokens.contains(&id) {
+                        tokens.push(id);
+                    }
+                }
+                continue;
+            }
             let id = require_node(session, name)?.id;
             if roots.iter().any(|(root, _)| *root == id) {
                 continue;
@@ -301,6 +313,11 @@ impl Command for DeleteNode {
         }
         let mut removed: Vec<Guid> = Vec::new();
         let mut going = std::collections::HashSet::new();
+        for token in &tokens {
+            if going.insert(*token) {
+                removed.push(*token);
+            }
+        }
         for (root, _) in &roots {
             for r in subtree(session, *root) {
                 if going.insert(r) {
@@ -308,7 +325,7 @@ impl Command for DeleteNode {
                 }
             }
         }
-        let id = roots[0].0;
+        let id = removed[0];
 
         // Nothing another node points at may go: ids, and the override keys
         // instances address layers by. What the deleted nodes point at among
@@ -354,6 +371,13 @@ impl Command for DeleteNode {
         session.edits += 1;
         Ok(Output::Data(data!({ "removed": removed, "unsaved_edits": session.edits })))
     }
+}
+
+/// The id of a local style, variable or collection, if `name` is one.
+fn token_at(session: &Session, name: &str) -> Option<Guid> {
+    let id: Guid = name.parse().ok()?;
+    let graph = &session.graph;
+    (graph.styles.contains_key(&id) || graph.variables.contains_key(&id) || graph.collections.contains_key(&id)).then_some(id)
 }
 
 /// A node moved into another parent, or among its siblings.

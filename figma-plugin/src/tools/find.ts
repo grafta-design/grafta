@@ -11,7 +11,7 @@ const TYPES = new Set([
 ]);
 
 /** How long a search across pages runs before it gives a cursor for the rest. */
-const SEARCH_MS = 2000;
+export const SEARCH_MS = 2000;
 
 type Found = { id: string; name: string; type: string; path: string };
 
@@ -34,7 +34,7 @@ function matcher(args: Args): (node: BaseNode) => boolean {
 const lowered = (given: unknown): string | undefined => (typeof given === "string" ? given.toLowerCase() : undefined);
 
 type Alias = { id: string };
-const paintAliases = (paint: Paint): Alias[] => ("boundVariables" in paint ? aliases(Object.values(paint.boundVariables ?? {})) : []);
+export const paintAliases = (paint: Paint): Alias[] => ("boundVariables" in paint ? aliases(Object.values(paint.boundVariables ?? {})) : []);
 const aliases = (value: unknown): Alias[] =>
   Array.isArray(value) ? value.flatMap(aliases) : value && typeof value === "object" && "id" in value ? [value as Alias] : [];
 
@@ -51,7 +51,7 @@ function styleIds(node: SceneNode): string[] {
 }
 
 /** The ids of the variables a layer binds: in any field, in its paints, in its text's runs. */
-function variableIds(node: SceneNode): string[] {
+export function variableIds(node: SceneNode): string[] {
   const found: Alias[] = [];
   if ("boundVariables" in node) found.push(...Object.values(node.boundVariables ?? {}).flatMap(aliases));
   for (const key of ["fills", "strokes"] as const) {

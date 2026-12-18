@@ -2215,7 +2215,7 @@
       },
       "live": "differs",
       "name": "delete_node",
-      "why": "Figma deletes and saves it, so the result has no `unsaved_edits`, and one call is one undo step there; a page goes too, Figma first showing another, unless it is the file's only page; it is refused while an instance outside it uses a component in it, and a prototype link or an override pointing into it is left to Figma"
+      "why": "Figma deletes and saves it, so the result has no `unsaved_edits`, and one call is one undo step there; a page goes too, Figma first showing another, unless it is the file's only page; it is refused while an instance outside it uses a component in it, and a prototype link or an override pointing into it is left to Figma; a style, variable or collection goes as on a file, its users being Figma's own list for a style and, for a variable, every page walked for up to 2 s, past which it is refused and nothing removed; a library's is refused"
     },
     {
       "input_schema": {
