@@ -2375,6 +2375,55 @@ fn bound_card(kit: &mut Toolkit, handle: &str) -> (String, String) {
     (card, title)
 }
 
+#[test]
+fn bound_numbers_are_stored_in_the_order_the_files_schema_numbers_them() {
+    use schema::{VariableField, WireName};
+    // Numbered against the alphabet, so an order by name would fail.
+    let fields = VariableField::ALL.iter().rev().enumerate();
+    let mut fig = document();
+    fig.schema.definitions.push(kiwi::Definition {
+        name: "VariableField".into(),
+        kind: kiwi::DefinitionKind::Enum,
+        fields: fields.map(|(n, f)| kiwi::Field { name: f.as_wire().into(), type_ref: None, is_array: false, value: u32::try_from(n).unwrap() }).collect(),
+    });
+    let mut kit = memory_toolkit();
+    let handle = kit.insert(PathBuf::from("/tmp/numbered.fig"), fig).unwrap().handle.to_string();
+    let (card, _) = bound_card(&mut kit, &handle);
+    // A second call adds to what the first bound.
+    set(&mut kit, &handle, &card, json!({ "height": { "variable": "Width" } })).unwrap();
+
+    let raw = raw_of(&kit, &handle, &card);
+    let stored: Vec<&str> = raw.get("variableConsumptionMap").and_then(|m| m.get("entries")).and_then(Raw::as_array).unwrap().iter().map(|e| e.get("variableField").and_then(Raw::as_str).unwrap()).collect();
+    let schema = &kit.session(&handle).unwrap().fig.schema;
+    let numbers: Vec<u32> = stored.iter().map(|w| <VariableField as schema::WireValue>::number(schema, w).unwrap()).collect();
+    assert!(numbers.windows(2).all(|w| w[0] < w[1]), "{stored:?} {numbers:?}");
+    assert!(stored.contains(&"HEIGHT") && stored.contains(&"STACK_PADDING_TOP"), "{stored:?}");
+    // Saved twice, alike, as every file Figma saved has them; Figma shows the second.
+    assert_eq!(raw.get("parameterConsumptionMap"), raw.get("variableConsumptionMap"));
+}
+
+#[test]
+fn a_bound_number_keeps_the_layer_s_property_reference_beside_it() {
+    let (mut kit, handle) = kit();
+    foundations(&mut kit, &handle);
+    let [_, _, button, _, label, _] = button(&mut kit, &handle);
+    property(&mut kit, &handle, &button, "Label", "TEXT", json!("Continuar")).unwrap();
+    set(&mut kit, &handle, &label, json!({ "componentPropertyReferences": { "characters": "Label" } })).unwrap();
+    let kinds = |kit: &Toolkit| -> Vec<String> {
+        let raw = raw_of(kit, &handle, &label);
+        let entries = raw.get("parameterConsumptionMap").and_then(|m| m.get("entries")).and_then(Raw::as_array).cloned().unwrap_or_default();
+        entries.iter().map(|e| e.get("variableData").and_then(|d| d.get("dataType")).and_then(Raw::as_str).unwrap().to_string()).collect()
+    };
+
+    set(&mut kit, &handle, &label, json!({ "fontSize": { "variable": "Title" } })).unwrap();
+    assert_eq!(kinds(&kit), ["PROP_REF", "ALIAS"]);
+    assert_eq!(read(&mut kit, &handle, &label)["componentPropertyReferences"], json!({ "characters": "Label" }));
+
+    set(&mut kit, &handle, &label, json!({ "fontSize": 14 })).unwrap();
+    assert_eq!(kinds(&kit), ["PROP_REF"]);
+    assert!(raw_of(&kit, &handle, &label).get("variableConsumptionMap").is_none());
+}
+
 fn raw_of(kit: &Toolkit, handle: &str, id: &str) -> Raw {
     kit.session(handle).unwrap().raw(node_id(id)).unwrap().clone()
 }

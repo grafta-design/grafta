@@ -204,11 +204,7 @@ fn counter_align(nc: &Value) -> String {
 }
 
 fn consumes_variable(nc: &Value, field: VariableField) -> bool {
-    nc.field(Field::VariableConsumptionMap)
-        .map(|m| m.array(Field::Entries))
-        .unwrap_or_default()
-        .iter()
-        .any(|e| e.is(Field::VariableField, field))
+    variables::number_bindings(nc).iter().any(|e| e.is(Field::VariableField, field))
 }
 
 fn layout(nc: &Value) -> Layout {
@@ -445,11 +441,7 @@ pub fn parse_variant_name(name: &str) -> IndexMap<String, String> {
 
 fn bound_variables(nc: &Value, resolver: &VariableResolver<'_>) -> IndexMap<String, Guid> {
     let mut out = IndexMap::new();
-    let entries = nc
-        .field(Field::VariableConsumptionMap)
-        .map(|m| m.array(Field::Entries))
-        .unwrap_or_default();
-    for entry in entries {
+    for entry in variables::number_bindings(nc) {
         let Some(field) = entry.known::<VariableField>(Field::VariableField).and_then(variables::variable_field_name)
         else {
             continue;
