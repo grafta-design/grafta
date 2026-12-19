@@ -2350,7 +2350,8 @@ fn foundations(kit: &mut Toolkit, handle: &str) {
         ("Dimensions", "Gap", "FLOAT", json!({ "Default": 8 })),
         ("Dimensions", "Width", "FLOAT", json!({ "Default": 240 })),
         ("Dimensions", "Title", "FLOAT", json!({ "Default": 22 })),
-        ("Dimensions", "Half", "FLOAT", json!({ "Default": 0.5 })),
+        // A percentage, as Figma keeps a variable bound to opacity.
+        ("Dimensions", "Half", "FLOAT", json!({ "Default": 50 })),
         ("Dimensions", "Flag", "BOOLEAN", json!({ "Default": true })),
     ] {
         new_variable(kit, handle, c, name, kind, values).unwrap();

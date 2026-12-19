@@ -49,8 +49,8 @@ impl Tool for SetProperties {
          font, size, characters or runs change is estimated again (the result gives its size, \
          provisional) and its auto-layout parent follows. A number that can come from a \
          design token takes { variable: <name> } instead: itemSpacing, counterAxisSpacing, padding \
-         and each side, cornerRadius and each corner, width, height, opacity, and a text's \
-         fontSize; the value it resolves to is stored beside the binding. explicitVariableModes: \
+         and each side, cornerRadius and each corner, width, height, opacity (a variable holding a \
+         percentage, 50 for 0.5), and a text's fontSize; the value it resolves to is stored beside the binding. explicitVariableModes: \
          { \"Theme\": \"Dark\" } shows a frame and everything in it in that mode. fillStyle, \
          strokeStyle, effectStyle and textStyle apply a style by name (list_styles), null \
          detaches one, and setting fills, strokes, effects or a text's font directly detaches \
