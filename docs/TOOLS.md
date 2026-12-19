@@ -456,9 +456,9 @@ Ungroup a group: its layers go to the group's parent, in its place and order, ea
 
 ### `delete_node`
 
-Delete a node (a page, frame, text or instance) and everything inside it. Returns the ids removed. Refused when another node points at it or at something inside it (an instance of a component in it, a prototype link to it, an override of one of its layers), naming who. A layer inside a component goes from every instance of it, unless an instance overrides it. `also` deletes more nodes in the same call: what they point at among themselves does not count, so components that use each other can go together.
+Delete a node (a page, frame, text or instance) and everything inside it. Returns the ids removed. Refused when another node points at it or at something inside it (an instance of a component in it, a prototype link to it, an override of one of its layers), naming who. A layer inside a component goes from every instance of it, unless an instance overrides it. `also` deletes more nodes in the same call: what they point at among themselves does not count, so components that use each other can go together. A local style, variable or variable collection goes the same way, by the id list_styles or list_variables gives, a collection with its variables; refused while a layer, a style or another variable uses it.
 
-**On the open file in Figma, unlike on a file:** Figma deletes and saves it, so the result has no `unsaved_edits`, and one call is one undo step there; a page goes too, Figma first showing another, unless it is the file's only page; it is refused while an instance outside it uses a component in it, and a prototype link or an override pointing into it is left to Figma.
+**On the open file in Figma, unlike on a file:** Figma deletes and saves it, so the result has no `unsaved_edits`, and one call is one undo step there; a page goes too, Figma first showing another, unless it is the file's only page; it is refused while an instance outside it uses a component in it, and a prototype link or an override pointing into it is left to Figma; a style, variable or collection goes as on a file, its users being Figma's own list for a style and, for a variable, every page walked for up to 2 s, past which it is refused and nothing removed; a library's is refused.
 
 | Argument | Type | | Description |
 |---|---|---|---|

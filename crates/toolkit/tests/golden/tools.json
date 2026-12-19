@@ -2149,7 +2149,7 @@
     "name": "move_node"
   },
   {
-    "description": "Delete a node (a page, frame, text or instance) and everything inside it. Returns the ids removed. Refused when another node points at it or at something inside it (an instance of a component in it, a prototype link to it, an override of one of its layers), naming who. A layer inside a component goes from every instance of it, unless an instance overrides it. `also` deletes more nodes in the same call: what they point at among themselves does not count, so components that use each other can go together.",
+    "description": "Delete a node (a page, frame, text or instance) and everything inside it. Returns the ids removed. Refused when another node points at it or at something inside it (an instance of a component in it, a prototype link to it, an override of one of its layers), naming who. A layer inside a component goes from every instance of it, unless an instance overrides it. `also` deletes more nodes in the same call: what they point at among themselves does not count, so components that use each other can go together. A local style, variable or variable collection goes the same way, by the id list_styles or list_variables gives, a collection with its variables; refused while a layer, a style or another variable uses it.",
     "inputSchema": {
       "properties": {
         "also": {

@@ -431,7 +431,8 @@ fn with_converter<T>(graph: &mut SceneGraph, fig_file: &FigFile, f: impl FnOnce(
 }
 
 /// Take nodes out of a graph: out of `nodes`, out of their parents' children,
-/// and out of the page list. The caller removes them from the file.
+/// and out of the page list; and styles, variables and collections out of
+/// theirs. The caller removes them from the file.
 pub fn remove(graph: &mut SceneGraph, ids: &[Guid]) {
     let going: std::collections::HashSet<Guid> = ids.iter().copied().collect();
     let parents: std::collections::HashSet<Guid> = ids.iter().filter_map(|id| graph.nodes.get(id)?.parent_id).collect();
@@ -442,6 +443,12 @@ pub fn remove(graph: &mut SceneGraph, ids: &[Guid]) {
     }
     graph.nodes.retain(|id, _| !going.contains(id));
     graph.pages.retain(|page| !going.contains(page));
+    graph.styles.retain(|id, _| !going.contains(id));
+    graph.variables.retain(|id, _| !going.contains(id));
+    graph.collections.retain(|id, _| !going.contains(id));
+    for collection in graph.collections.values_mut() {
+        collection.variable_ids.retain(|variable| !going.contains(variable));
+    }
 }
 
 fn build_tree(

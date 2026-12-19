@@ -853,6 +853,103 @@ fn nodes_that_point_at_each_other_go_together() {
     assert!(error.to_string().contains("only page"), "{error}");
 }
 
+fn id_of(out: &Value) -> String {
+    out["id"].as_str().unwrap().to_string()
+}
+
+fn style_names(kit: &mut Toolkit, handle: &str) -> Vec<String> {
+    let out = call(kit, "list_styles", json!({ "handle": handle })).unwrap();
+    out["styles"].as_array().unwrap().iter().map(|s| s["name"].as_str().unwrap().to_string()).collect()
+}
+
+fn variable_names(kit: &mut Toolkit, handle: &str, collection: &str) -> Vec<String> {
+    let out = reread(kit, handle, collection);
+    out["results"].as_array().into_iter().flatten().map(|v| v["name"].as_str().unwrap().to_string()).collect()
+}
+
+#[test]
+fn a_style_a_variable_and_a_collection_nothing_uses_are_deleted() {
+    let (mut kit, handle) = kit();
+    let fill = call(&mut kit, "create_style", json!({ "handle": handle, "name": "Spare/Fill", "type": "FILL", "fills": [{ "type": "SOLID", "color": "#00FF00" }] })).unwrap();
+    let text = call(&mut kit, "create_style", json!({ "handle": handle, "name": "Spare/Text", "type": "TEXT", "fontFamily": "Inter", "fontStyle": "Regular", "fontSize": 12 })).unwrap();
+    let effect = call(&mut kit, "create_style", json!({ "handle": handle, "name": "Spare/Shadow", "type": "EFFECT", "effects": [{ "type": "DROP_SHADOW", "radius": 4 }] })).unwrap();
+    let spare = id_of(&collection(&mut kit, &handle, "Spare", &["Light", "Dark"]).unwrap());
+    let a = id_of(&new_variable(&mut kit, &handle, "Spare", "a", "COLOR", json!({ "Light": "#000000", "Dark": "#FFFFFF" })).unwrap());
+    let b = id_of(&new_variable(&mut kit, &handle, "Spare", "b", "FLOAT", json!({ "Light": 1, "Dark": 2 })).unwrap());
+
+    for style in [&fill, &text, &effect] {
+        let out = call(&mut kit, "delete_node", json!({ "handle": handle, "id": style["id"] })).unwrap();
+        assert_eq!(out["removed"], json!([style["id"]]));
+    }
+    assert!(style_names(&mut kit, &handle).iter().all(|n| !n.starts_with("Spare/")));
+
+    // A variable goes alone; its collection keeps the other and its modes.
+    let out = call(&mut kit, "delete_node", json!({ "handle": handle, "id": a })).unwrap();
+    assert_eq!(out["removed"], json!([a]));
+    assert_eq!(variable_names(&mut kit, &handle, "Spare"), ["b"]);
+    assert_eq!(listed(&mut kit, &handle, "Spare")["collections"][0]["modes"], json!(["Light", "Dark"]));
+
+    // A collection goes with its variables.
+    let out = call(&mut kit, "delete_node", json!({ "handle": handle, "id": spare })).unwrap();
+    assert_eq!(out["removed"], json!([spare, b]));
+    assert!(call(&mut kit, "list_variables", json!({ "handle": handle, "collection": "Spare" })).is_err());
+    for gone in [&a, &b, &spare] {
+        assert!(call(&mut kit, "read_raw", json!({ "handle": handle, "id": gone })).is_err(), "{gone} is still in the file");
+    }
+}
+
+#[test]
+fn a_style_or_variable_in_use_is_refused_naming_who_and_nothing_changes() {
+    let (mut kit, handle) = kit();
+    let fill = id_of(&call(&mut kit, "create_style", json!({ "handle": handle, "name": "Used/Stroke", "type": "FILL", "fills": [{ "type": "SOLID", "color": "#00FF00" }] })).unwrap());
+    let text = id_of(&call(&mut kit, "create_style", json!({ "handle": handle, "name": "Used/Text", "type": "TEXT", "fontFamily": "Inter", "fontStyle": "Bold", "fontSize": 18 })).unwrap());
+    let effect = id_of(&call(&mut kit, "create_style", json!({ "handle": handle, "name": "Used/Shadow", "type": "EFFECT", "effects": [{ "type": "DROP_SHADOW", "radius": 4 }] })).unwrap());
+    collection(&mut kit, &handle, "Used", &["A"]).unwrap();
+    let base = id_of(&new_variable(&mut kit, &handle, "Used", "base", "COLOR", json!({ "A": "#FF0000" })).unwrap());
+    let alias = id_of(&new_variable(&mut kit, &handle, "Used", "alias", "COLOR", json!({ "A": { "alias": "base" } })).unwrap());
+    let on_run = id_of(&new_variable(&mut kit, &handle, "Used", "on run", "COLOR", json!({ "A": "#0000FF" })).unwrap());
+    let radius = id_of(&new_variable(&mut kit, &handle, "Used", "radius", "FLOAT", json!({ "A": 8 })).unwrap());
+    let in_style = id_of(&new_variable(&mut kit, &handle, "Used", "in style", "COLOR", json!({ "A": "#123456" })).unwrap());
+    let bound_style = id_of(&call(&mut kit, "create_style", json!({ "handle": handle, "name": "Used/Bound", "type": "FILL", "fills": [{ "type": "SOLID", "variable": "in style" }] })).unwrap());
+
+    let frame = created_frame(&mut kit, &handle);
+    set(&mut kit, &handle, &frame, json!({ "strokeStyle": "Used/Stroke", "effectStyle": "Used/Shadow", "fills": [{ "type": "SOLID", "variable": "alias" }], "cornerRadius": { "variable": "radius" } })).unwrap();
+    set(&mut kit, &handle, "1:3", json!({ "textStyle": "Used/Text" })).unwrap();
+    set(&mut kit, &handle, "1:41", json!({ "runs": [{ "characters": "Ch" }, { "characters": "ip", "fills": [{ "type": "SOLID", "variable": "on run" }] }] })).unwrap();
+
+    let before = kit.session(&handle).unwrap().fig.node_changes.clone();
+    for (id, user) in [
+        (&fill, frame.as_str()),
+        (&effect, frame.as_str()),
+        (&text, "1:3"),
+        (&alias, frame.as_str()),
+        (&radius, frame.as_str()),
+        (&base, alias.as_str()),
+        (&on_run, "1:41"),
+        (&in_style, bound_style.as_str()),
+    ] {
+        let error = call(&mut kit, "delete_node", json!({ "handle": handle, "id": id })).unwrap_err();
+        assert!(error.to_string().contains(user), "{id}: {error}");
+        assert!(kit.session(&handle).unwrap().fig.node_changes == before, "{id}: a refused call changed the file");
+    }
+    // A collection one of whose variables is used outside it is refused too.
+    let used = listed(&mut kit, &handle, "Used")["collections"][0]["id"].clone();
+    let error = call(&mut kit, "delete_node", json!({ "handle": handle, "id": used })).unwrap_err();
+    assert!(error.to_string().contains(&frame), "{error}");
+}
+
+#[test]
+fn a_style_goes_with_the_layer_using_it_in_one_call() {
+    let (mut kit, handle) = kit();
+    let fill = id_of(&call(&mut kit, "create_style", json!({ "handle": handle, "name": "With/Fill", "type": "FILL", "fills": [{ "type": "SOLID", "color": "#00FF00" }] })).unwrap());
+    let frame = created_frame(&mut kit, &handle);
+    set(&mut kit, &handle, &frame, json!({ "fillStyle": "With/Fill" })).unwrap();
+    assert!(call(&mut kit, "delete_node", json!({ "handle": handle, "id": fill })).is_err());
+    let out = call(&mut kit, "delete_node", json!({ "handle": handle, "id": fill, "also": [frame] })).unwrap();
+    assert_eq!(out["removed"], json!([fill, frame]));
+    assert!(!style_names(&mut kit, &handle).contains(&"With/Fill".to_string()));
+}
+
 #[test]
 fn a_child_of_an_auto_layout_frame_is_placed_by_it() {
     let (mut kit, handle) = kit();

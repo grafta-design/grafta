@@ -74,7 +74,9 @@ pub const CHECK_CONTRAST: &str = "the background is Figma's own drawing: the pan
 pub const DELETE_NODE: &str = "Figma deletes and saves it, so the result has no `unsaved_edits`, and one call is \
      one undo step there; a page goes too, Figma first showing another, unless it is the file's only page; it \
      is refused while an instance outside it uses a component in it, and a prototype link or \
-     an override pointing into it is left to Figma";
+     an override pointing into it is left to Figma; a style, variable or collection goes as on a file, \
+     its users being Figma's own list for a style and, for a variable, every page walked for up to 2 s, \
+     past which it is refused and nothing removed; a library's is refused";
 
 /// What `summarize` does there.
 pub const SUMMARIZE: &str = "counts a page at a time for 2 s: past that, the totals are for the pages listed and \
