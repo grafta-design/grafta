@@ -125,6 +125,16 @@ fn number_at(session: &Session, node: Guid, variable: Guid) -> Option<f32> {
     }
 }
 
+/// A variable's number bound to opacity is a percentage.
+const PERCENT: f32 = 100.0;
+
+/// A variable's number as `field` stores it. A layer's opacity is a fraction and
+/// the variable it binds holds a percentage: 50 for 0.5, as every opacity Figma
+/// bound in the files measured.
+fn as_stored(field: VariableField, value: f32) -> f32 {
+    if field == VariableField::Opacity { value / PERCENT } else { value }
+}
+
 // ── Taking bindings out of set_properties ────────────────────────────────────
 
 /// What a call binds and unbinds: `(variableField, variable id)` to write, and
@@ -167,6 +177,7 @@ pub fn take(session: &Session, node: Guid, properties: &Map) -> Result<(Map, Bin
         }
         let resolved = number_at(session, node, variable.id)
             .ok_or_else(|| BindingError::NoNumber { property: property.clone(), name: variable.name.clone() })?;
+        let resolved = fields.first().map_or(resolved, |f| as_stored(*f, resolved));
         out.insert(property.clone(), Data::from(f64::from(resolved)));
         bindings.bind.extend(fields.iter().map(|f| (*f, variable.id)));
     }
@@ -366,7 +377,7 @@ pub fn restore(session: &mut Session, ids: &[Guid]) -> Result<super::text::Fitte
                 }
             };
             let Some(target) = stored_in(field) else { continue };
-            let Some(value) = number_at(session, id, variable) else { continue };
+            let Some(value) = number_at(session, id, variable).map(|v| as_stored(field, v)) else { continue };
             match field {
                 VariableField::Width | VariableField::Height => {
                     if let Some(Raw::Object(s)) = size.as_mut() {
