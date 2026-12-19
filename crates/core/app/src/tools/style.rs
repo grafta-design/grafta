@@ -473,10 +473,13 @@ impl SetProperties {
         change.remove.extend(style_removes);
         // A prototype: reactions, scrolling, overlays, a flow.
         super::prototype::plan(session, id, properties, &mut change.write, &mut change.remove)?;
-        match super::binding::consumption_map(session, id, &bindings) {
-            Some(Some(map)) => change.write.push((Field::VariableConsumptionMap, map)),
-            Some(None) => change.remove.push(Field::VariableConsumptionMap),
-            None => {}
+        if let Some(maps) = super::binding::consumption_maps(session, id, &bindings) {
+            for (field, map) in [Field::VariableConsumptionMap, Field::ParameterConsumptionMap].into_iter().zip(maps) {
+                match map {
+                    Some(map) => change.write.push((field, map)),
+                    None => change.remove.push(field),
+                }
+            }
         }
         let sets_modes = match properties.get("explicitVariableModes") {
             Some(value) => {

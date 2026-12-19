@@ -30,3 +30,33 @@ fn formats_corner_radii() {
     let mixed = CornerRadii { top_left: 4.0, top_right: 0.0, bottom_right: 8.0, bottom_left: 0.0 };
     assert_eq!(mixed.to_css(), "4px 0px 8px 0px");
 }
+
+#[test]
+fn number_bindings_are_read_from_the_map_figma_changes() {
+    use schema::{object, Field, VariableDataType, VariableField};
+    let entry = |data: VariableDataType, field: VariableField| {
+        object([
+            (Field::VariableData, object([(Field::DataType, Value::from(data))])),
+            (Field::VariableField, Value::from(field)),
+        ])
+    };
+    let map = |entries: Vec<Value>| object([(Field::Entries, Value::Array(entries))]);
+    let fields = |nc: &Value| -> Vec<String> {
+        variables::number_bindings(nc).iter().map(|e| e.field(Field::VariableField).and_then(Value::as_str).unwrap().to_string()).collect()
+    };
+    let older = map(vec![entry(VariableDataType::Alias, VariableField::Width)]);
+
+    // Edited in Figma: only the newer map holds what is bound now.
+    let edited = object([
+        (Field::VariableConsumptionMap, older.clone()),
+        (Field::ParameterConsumptionMap, map(vec![entry(VariableDataType::PropRef, VariableField::TextData), entry(VariableDataType::Alias, VariableField::Height)])),
+    ]);
+    assert_eq!(fields(&edited), ["HEIGHT"]);
+
+    // Written before the newer map was: the older one is all there is.
+    let before = object([
+        (Field::VariableConsumptionMap, older),
+        (Field::ParameterConsumptionMap, map(vec![entry(VariableDataType::PropRef, VariableField::TextData)])),
+    ]);
+    assert_eq!(fields(&before), ["WIDTH"]);
+}

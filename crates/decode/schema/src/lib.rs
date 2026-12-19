@@ -19,5 +19,5 @@ pub use field::{may_index_blobs, Field};
 pub use generated::{GeneratedLayer, GENERATED_SESSION};
 pub use guid::{Guid, GuidError};
 pub use table::{table_entries, table_sizes, TableAxis};
-pub use wire::WireName;
+pub use wire::{WireName, WireValue};
 

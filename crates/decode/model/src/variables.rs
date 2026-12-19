@@ -56,6 +56,30 @@ pub fn variable_field_name(field: VariableField) -> Option<&'static str> {
     VARIABLE_FIELDS.iter().find(|(k, _)| *k == field).map(|(_, v)| *v)
 }
 
+/// A node change's bindings of a field to a variable (its `ALIAS` entries).
+/// Figma saves them twice, in `parameterConsumptionMap` and
+/// `variableConsumptionMap`, alike on every node of a file it saved (698 of 698
+/// in `gold-preview.fig`); when it edits one it changes the first alone, so
+/// that one is read when it holds any.
+#[must_use]
+pub fn number_bindings(nc: &Value) -> Vec<&Value> {
+    let aliases = |map: Field| -> Vec<&Value> {
+        nc.field(map)
+            .and_then(|m| m.field(Field::Entries))
+            .and_then(Value::as_array)
+            .into_iter()
+            .flatten()
+            .filter(|e| e.field(Field::VariableData).is_some_and(|d| d.is(Field::DataType, VariableDataType::Alias)))
+            .collect()
+    };
+    let newer = aliases(Field::ParameterConsumptionMap);
+    if newer.is_empty() {
+        aliases(Field::VariableConsumptionMap)
+    } else {
+        newer
+    }
+}
+
 /// Map published-library keys (`key` and `key@version`) to local node ids, so
 /// aliases that reference a library asset can be resolved inside this file.
 #[must_use]

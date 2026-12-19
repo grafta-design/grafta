@@ -25,6 +25,18 @@ pub trait WireName: Copy + Eq + 'static {
     }
 }
 
+/// An enum of the format's values, which the file's schema numbers.
+pub trait WireValue: WireName {
+    /// The enum's name in the schema.
+    const DEFINITION: &'static str;
+
+    /// The number `schema` gives the value spelt `wire`, if it lists it.
+    #[must_use]
+    fn number(schema: &kiwi::Schema, wire: &str) -> Option<u32> {
+        schema.find_definition(Self::DEFINITION)?.fields.iter().find(|f| f.name == wire).map(|f| f.value)
+    }
+}
+
 /// Declares an enum of the format's names, each variant with its spelling.
 #[macro_export]
 macro_rules! wire {
@@ -55,6 +67,10 @@ macro_rules! wire_value {
                 fn from(value: $name) -> Self {
                     kiwi::Value::Enum($crate::WireName::as_wire(value))
                 }
+            }
+
+            impl $crate::WireValue for $name {
+                const DEFINITION: &'static str = stringify!($name);
             }
         )+
     };

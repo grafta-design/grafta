@@ -12,7 +12,7 @@ use std::collections::HashSet;
 
 use kiwi::Value as Raw;
 use model::{Color, VariableType, VariableValue};
-use schema::{object, Field, Guid, VariableDataType, VariableField, VariableResolvedDataType, Wire, WireMut};
+use schema::{object, Field, Guid, VariableDataType, VariableField, VariableResolvedDataType, Wire, WireMut, WireValue};
 use crate::data::{Data, Map};
 
 use super::variable::find_variable;
@@ -188,30 +188,38 @@ fn entry(field: VariableField, variable: Guid) -> Raw {
     ])
 }
 
-/// The node's consumption map after `bindings`: its old entries for fields
-/// the call did not touch, kept whatever they are, then the new ones. `None`
-/// when the map is unchanged.
-pub fn consumption_map(session: &Session, node: Guid, bindings: &Bindings) -> Option<Option<Raw>> {
+/// The node's two consumption maps after `bindings`, in that order:
+/// `variableConsumptionMap` and `parameterConsumptionMap`, each `None` when it
+/// is left empty. Figma saves a node's bindings to variables in both, alike;
+/// the second also holds its references to component properties, which are
+/// kept. `None` when nothing changes.
+pub fn consumption_maps(session: &Session, node: Guid, bindings: &Bindings) -> Option<[Option<Raw>; 2]> {
     if bindings.touched.is_empty() {
         return None;
     }
-    let old: Vec<Raw> = session
-        .raw(node)
-        .and_then(|raw| raw.field(Field::VariableConsumptionMap))
-        .and_then(|m| m.field(Field::Entries))
-        .and_then(Raw::as_array)
-        .cloned()
-        .unwrap_or_default();
-    let had = !old.is_empty();
-    let mut entries: Vec<Raw> = old
+    let raw = session.raw(node);
+    let mut aliases: Vec<Raw> = raw
+        .map(model::variables::number_bindings)
+        .unwrap_or_default()
         .into_iter()
         .filter(|e| e.known::<VariableField>(Field::VariableField).is_none_or(|f| !bindings.touched.contains(&f)))
+        .cloned()
         .collect();
-    entries.extend(bindings.bind.iter().map(|(field, variable)| entry(*field, *variable)));
-    if entries.is_empty() {
-        return had.then_some(None);
-    }
-    Some(Some(object([(Field::Entries, Raw::Array(entries))])))
+    aliases.extend(bindings.bind.iter().map(|(field, variable)| entry(*field, *variable)));
+    // In the order Figma saves them: by their field's number in the file's schema.
+    let schema = &session.fig.schema;
+    aliases.sort_by_key(|e| e.field(Field::VariableField).and_then(Raw::as_str).and_then(|w| VariableField::number(schema, w)).unwrap_or(u32::MAX));
+    let others = raw
+        .and_then(|r| r.field(Field::ParameterConsumptionMap))
+        .and_then(|m| m.field(Field::Entries))
+        .and_then(Raw::as_array)
+        .into_iter()
+        .flatten()
+        .filter(|e| !e.field(Field::VariableData).is_some_and(|d| d.is(Field::DataType, VariableDataType::Alias)))
+        .cloned();
+    let parameters: Vec<Raw> = others.chain(aliases.iter().cloned()).collect();
+    let map = |entries: Vec<Raw>| (!entries.is_empty()).then(|| object([(Field::Entries, Raw::Array(entries))]));
+    Some([map(aliases), map(parameters)])
 }
 
 // ── Modes ────────────────────────────────────────────────────────────────────
@@ -314,7 +322,7 @@ fn alias_reaches(session: &Session, start: Guid, targets: &HashSet<Guid>) -> boo
 /// paints' colours, as `(where, variable id)`.
 fn bound_variables(raw: &Raw) -> Vec<(Binding, Guid)> {
     let mut out = Vec::new();
-    for e in raw.field(Field::VariableConsumptionMap).and_then(|m| m.field(Field::Entries)).and_then(Raw::as_array).into_iter().flatten() {
+    for e in model::variables::number_bindings(raw) {
         let (Some(field), Some(var)) = (
             e.known::<VariableField>(Field::VariableField),
             e.field(Field::VariableData).and_then(|d| d.field(Field::Value)).and_then(|v| v.field(Field::Alias)).and_then(|a| a.field(Field::Guid)).and_then(Guid::read),
